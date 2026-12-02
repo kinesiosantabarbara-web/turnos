@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnos - Kinesiología Santa Bárbara</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Turnos - Kinesiología Santa Bárbara" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycby3IU19brXCsyF5UmNtsWt03kXjvdWxpXveO63IRcfGahgDOj_RjVnz6GCVtmWMBgvx/exec';
+  var p = new URLSearchParams(location.search).get('p') || '';
+  var url = /^[a-f0-9]{32}$/.test(p) ? EXEC + '?p=' + p : EXEC;
+  document.getElementById('app').src = url;
+})();
+</script>
+</body>
+</html>
