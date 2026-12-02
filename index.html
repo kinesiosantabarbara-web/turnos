@@ -17,6 +17,13 @@
   var p = new URLSearchParams(location.search).get('p') || '';
   var url = /^[a-f0-9]{32}$/.test(p) ? EXEC + '?p=' + p : EXEC;
   document.getElementById('app').src = url;
+  // Al registrarse, deja el link personal en la dirección: si el paciente toca "atrás" o recarga, no lo pierde.
+  window.addEventListener('message', function (e) {
+    var t = e.data && e.data.ksbToken;
+    if (e.origin.indexOf('googleusercontent.com') !== -1 && /^[a-f0-9]{32}$/.test(String(t))) {
+      history.replaceState(null, '', '?p=' + t);
+    }
+  });
 })();
 </script>
 </body>
